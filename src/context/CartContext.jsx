@@ -12,6 +12,7 @@ export function CartProvider({ children }) {
     expiry: '',
     cvv: '',
   });
+  const [paymentReceipt, setPaymentReceipt] = useState(null);
 
   const addToCart = (product) => {
     setCartItems((currentItems) => {
@@ -57,12 +58,14 @@ export function CartProvider({ children }) {
       cartCount,
       cartTotal,
       paymentDetails,
+      paymentReceipt,
       addToCart,
       removeFromCart,
       clearCart,
       setPaymentDetails,
+      setPaymentReceipt,
     };
-  }, [cartItems, paymentDetails]);
+  }, [cartItems, paymentDetails, paymentReceipt]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
